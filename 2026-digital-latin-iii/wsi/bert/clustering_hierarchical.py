@@ -17,6 +17,10 @@ def plot_clusters(terms : list[str], max_samples_size : int = 0, use_cls : bool 
         return
 
     print (f'Plotting for {prefix}')
+
+    # Loading precomputed BERT embeddings
+    # BERT Embeddings generated via https://github.com/DFCLAM/latin-bert/tree/digital-latin-iii
+
     bert_result_json_path = Path(__file__).parent / f'{base}{prefix}.json'
     with bert_result_json_path.open('r') as fp:
         bert_result = json.load(fp)
